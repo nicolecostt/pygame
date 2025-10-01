@@ -1,6 +1,7 @@
 import pygame
 import os
 import random
+import sys
 
 pygame.init()
 
@@ -13,6 +14,7 @@ RUNNING = [pygame.image.load(os.path.join("Assets/Cat", "CatRun1.png")),
 JUMPING = pygame.image.load(os.path.join("Assets/Cat", "CatJump.png"))
 DUCKING = [pygame.image.load(os.path.join("Assets/Cat", "CatDuck1.png")),
            pygame.image.load(os.path.join("Assets/Cat", "CatDuck2.png"))]
+SITTING = pygame.image.load(os.path.join("Assets/Cat", "CatIDLE.png"))
 
 SMALL_OBJECT = [pygame.image.load(os.path.join("Assets/Object", "SmallObject1.png")),
                 pygame.image.load(os.path.join("Assets/Object", "SmallObject2.png")),
@@ -32,7 +34,7 @@ BG = pygame.image.load(os.path.join("Assets/Other", "Background.png"))
 X_POS = 80
 Y_POS = 360
 Y_POS_DUCK = 380
-JUMP_VEL = 8.5
+JUMP_VEL = 10
 
 def inicializar_gato():
     gato = {
@@ -305,7 +307,7 @@ def menu(death_count):
     global points
     run = True
     while run:
-        SCREEN.fill((255, 255, 255))
+        SCREEN.blit(BG, (0, 0))
         font = pygame.font.Font('C:\\Users\\Nicole\\OneDrive\\Área de Trabalho\\pygame\\Assets\\Font\\Minecraftia-Regular.ttf', 30)
 
         if death_count == 0:
@@ -319,11 +321,15 @@ def menu(death_count):
         textRect = text.get_rect()
         textRect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
         SCREEN.blit(text, textRect)
-        SCREEN.blit(RUNNING[0], (SCREEN_WIDTH // 2 - 20, SCREEN_HEIGHT // 2 - 140))
+        gato_rect = SITTING.get_rect()
+        gato_rect.center = (80, 400) 
+        SCREEN.blit(SITTING, gato_rect)
         pygame.display.update()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 run = False
+                pygame.quit() #  fecha a janela do Pygame e libera recursos gráficos.
+                sys.exit() # encerra o programa Python.
             if event.type == pygame.KEYDOWN:
                 main()
 
